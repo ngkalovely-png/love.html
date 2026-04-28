@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>buat Kamu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffc0cb, #ffe4e1);
+    overflow: hidden;
+}
+
+/* layout */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    opacity: 0;
+    transition: 0.5s;
+}
+.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* tombol */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 8px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff69b4;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+#noBtn {
+    background: gray;
+    color: white;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.08);}
+    100% {transform: scale(1);}
+}
+
+/* teks */
+#text, #text3 {
+    font-size: 26px;
+    color: #ff1493;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.subtext {
+    font-size: 18px;
+    color: #d63384;
+    margin-bottom: 20px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* musik */
+#musicBtn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #ff69b4;
+    background: transparent;
+    color: #ff69b4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    margin: 10px auto;
+}
+
+/* grid foto */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.photo-grid img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.photo-grid img:nth-child(3) {
+    grid-column: span 2;
+    width: 250px;
+    height: 140px;
+}
+
+/* love background */
+.heart {
+    position: fixed;
+    color: #ff4d6d;
+    opacity: 0.3;
+    animation: float 6s linear infinite;
+    z-index: -1;
+}
+
+@keyframes float {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HAL 1 -->
+<div id="page1" class="page active container">
+    <div>
+        <h1>kamu sayang aku ga? </h1>
+        <button id="yesBtn">iya</button>
+        <button id="noBtn">ngga</button>
+    </div>
+</div>
+
+<!-- HAL 2 -->
+<div id="page2" class="page container">
+    <div>
+        <div id="text"></div>
+
+        <div class="subtext">
+            makasih ya udah hadir di hidup aku^^ 
+            kamu bikin hari hari aku jadi lebih berarti  ,
+            hal kecil jadi berasa spesial kalau sama kamu
+        </div>
+
+        <div id="musicBtn">▶</div>
+        <button onclick="nextPage()">next</button>
+    </div>
+</div>
+
+<!-- HAL 3 -->
+<div id="page3" class="page container">
+    <div>
+
+        <div class="photo-grid">
+            <img src="lev.jpg">
+            <img src="luv.jpg">
+            <img src="liv.jpg">
+        </div>
+
+        <div id="text3"></div>
+
+        <div class="subtext">
+            ini buat kamu sayangku
+            mungkin ga sempurna, tapi aku selalu tulus sama kamu  
+            jangan bosen ya sama aku
+        </div>
+
+        <button onclick="backPage()">back</button>
+
+    </div>
+</div>
+
+<audio id="music" src="ka.mp3" loop></audio>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let page1 = document.getElementById("page1");
+let page2 = document.getElementById("page2");
+let page3 = document.getElementById("page3");
+
+let music = document.getElementById("music");
+let musicBtn = document.getElementById("musicBtn");
+
+let textEl = document.getElementById("text");
+let text3 = document.getElementById("text3");
+
+let size = 18;
+let isPlaying = false;
+
+/* teks random hal 2 */
+let texts = [
+ "aku beruntung banget bisa kenal kamu 💖",
+ "serius deh kamu bikin semuanya jadi lebih indah tau",
+ "aku ga nyangka bisa sesayang ini sama kamu "
+];
+
+/* tombol tidak */
+noBtn.onclick = function() {
+    size += 10;
+    yesBtn.style.fontSize = size + "px";
+}
+
+/* ke hal 2 */
+yesBtn.onclick = function() {
+    page1.classList.remove("active");
+    setTimeout(() => {
+        page2.classList.add("active");
+        typingText();
+        createHearts();
+    }, 200);
+}
+
+/* ke hal 3 */
+function nextPage() {
+    page2.classList.remove("active");
+    setTimeout(() => {
+        page3.classList.add("active");
+        typingText3();
+    }, 200);
+}
+
+/* balik ke hal 2 */
+function backPage() {
+    page3.classList.remove("active");
+
+    setTimeout(() => {
+        page2.classList.add("active");
+
+        textEl.innerHTML = "";
+        text3.innerHTML = "";
+
+        typingText();
+    }, 200);
+}
+
+/* typing hal 2 */
+function typingText() {
+    let text = texts[Math.floor(Math.random() * texts.length)];
+    let i = 0;
+
+    textEl.innerHTML = "";
+
+    function type() {
+        if (i < text.length) {
+            textEl.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 60);
+        }
+    }
+    type();
+}
+
+/* typing hal 3 */
+function typingText3() {
+    let text ="surprise";
+    let i = 0;
+
+    text3.innerHTML = "";
+
+    function type() {
+        if (i < text.length) {
+            text3.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 70);
+        }
+    }
+    type();
+}
+
+/* musik */
+musicBtn.onclick = function() {
+    if (isPlaying) {
+        music.pause();
+        musicBtn.innerHTML = "▶";
+    } else {
+        music.play();
+        musicBtn.innerHTML = "❚❚";
+    }
+    isPlaying = !isPlaying;
+}
+
+/* love background */
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 15 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
